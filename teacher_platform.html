@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>منصة Cyberpunk لتعلم الإنجليزية</title>
+
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",Tahoma,sans-serif}
+body{
+margin:0;
+background:#05010a;
+color:#e0e0ff;
+background-image:
+radial-gradient(circle at 20% 20%,#ff00ff22 0%,transparent 40%),
+radial-gradient(circle at 80% 80%,#00eaff22 0%,transparent 40%);
+background-attachment:fixed;
+}
+
+header{
+padding:25px;
+text-align:center;
+background:linear-gradient(90deg,#0a0014,#14002a,#0a0014);
+border-bottom:2px solid #ff00ff55;
+box-shadow:0 0 25px #ff00ff55;
+}
+header h1{
+margin:0;
+font-size:32px;
+color:#ff00ff;
+text-shadow:0 0 10px #ff00ff;
+}
+header p{
+margin:5px 0 0;
+color:#b3b3ff;
+font-size:14px;
+}
+
+.container{
+display:grid;
+grid-template-columns:240px 1fr;
+min-height:calc(100vh - 90px);
+}
+
+nav{
+background:#0a0014cc;
+backdrop-filter:blur(10px);
+border-right:2px solid #ff00ff33;
+padding:15px;
+}
+
+nav h3{
+margin-top:0;
+color:#ff00ff;
+text-shadow:0 0 8px #ff00ff;
+font-size:16px;
+}
+
+.nav-btn{
+width:100%;
+margin:6px 0;
+padding:12px;
+border-radius:10px;
+border:1px solid #ff00ff55;
+background:#0a0014;
+color:#e0e0ff;
+cursor:pointer;
+transition:.2s;
+font-size:14px;
+}
+.nav-btn:hover,
+.nav-btn.active{
+background:#1a0033;
+border-color:#ff00ff;
+color:#ffffff;
+box-shadow:0 0 12px #ff00ff;
+}
+
+main{
+padding:20px;
+}
+
+.card{
+background:#0a0014dd;
+border-radius:14px;
+border:1px solid #ff00ff33;
+padding:18px;
+margin-bottom:20px;
+box-shadow:0 0 20px #ff00ff22;
+}
+
+.card h2{
+margin-top:0;
+font-size:22px;
+color:#ff00ff;
+text-shadow:0 0 8px #ff00ff;
+}
+
+.hidden{display:none}
+
+.welcome-card{
+background:linear-gradient(135deg,#ff00ff33,#00eaff33);
+border:1px solid #ff00ff55;
+border-radius:14px;
+padding:18px;
+text-align:center;
+box-shadow:0 0 25px #ff00ff55;
+}
+.welcome-card h3{
+margin:0 0 8px;
+color:#ffffff;
+font-size:20px;
+text-shadow:0 0 10px #ff00ff;
+}
+.welcome-card p{
+margin:0;
+color:#e0e0ff;
+font-size:14px;
+}
+/* أزرار */
+button{
+padding:10px 16px;
+border-radius:8px;
+border:1px solid #ff00ff55;
+background:#140022;
+color:#fff;
+cursor:pointer;
+transition:.2s;
+}
+button:hover{
+background:#1f0040;
+box-shadow:0 0 10px #ff00ff;
+}
+
+/* جدول الطلاب */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+th,td{
+border:1px solid #ff00ff33;
+padding:10px;
+text-align:center;
+}
+th{
+background:#1a0033;
+color:#ff00ff;
+text-shadow:0 0 6px #ff00ff;
+}
+td{
+background:#0a0014;
+color:#e0e0ff;
+}
+
+/* مدخلات */
+input,textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:8px;
+border:1px solid #ff00ff55;
+background:#0a0014;
+color:#fff;
+}
+
+/* تأثيرات */
+.glow{
+text-shadow:0 0 10px #ff00ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>منصة Cyberpunk لتعلم الإنجليزية</h1>
+<p>تصميم سايبربنك — ألوان نيون — واجهة مستقبلية</p>
+</header>
+
+<div class="container">
+
+<nav>
+<h3>القائمة الرئيسية</h3>
+
+<button class="nav-btn" onclick="showPage('home')">🏠 الصفحة الرئيسية</button>
+<button class="nav-btn" onclick="showPage('reading')">📘 القراءة</button>
+<button class="nav-btn" onclick="showPage('tests')">📝 الاختبارات</button>
+<button class="nav-btn" onclick="showPage('students')">👥 الطلاب</button>
+<button class="nav-btn" onclick="showPage('translate')">🌐 الترجمة</button>
+
+</nav>
+
+<main>
+<!-- الصفحة الرئيسية -->
+<section id="home" class="card">
+<div class="welcome-card">
+<h3>مرحبًا بك في منصة Cyberpunk</h3>
+<p>اختر من القائمة الجانبية للبدء</p>
+</div>
+</section>
+
+<!-- القراءة -->
+<section id="reading" class="card hidden">
+<h2>📘 قراءة — قصة قصيرة</h2>
+<p>
+Once upon a time in a neon city full of lights and flying cars,  
+a young student wanted to learn English to explore the world.
+</p>
+</section>
+
+<!-- الاختبارات -->
+<section id="tests" class="card hidden">
+<h2>📝 اختبار بسيط</h2>
+
+<p>اختر الإجابة الصحيحة:</p>
+
+<p>1) What is the capital of England?</p>
+<button onclick="checkAnswer(1,'London')">London</button>
+<button onclick="checkAnswer(1,'Paris')">Paris</button>
+<button onclick="checkAnswer(1,'Rome')">Rome</button>
+
+<p id="result1" class="glow"></p>
+
+</section>
+
+<!-- الطلاب -->
+<section id="students" class="card hidden">
+<h2>👥 قائمة الطلاب</h2>
+
+<input id="studentName" placeholder="اسم الطالب">
+<button onclick="addStudent()">إضافة</button>
+
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+</tr>
+</thead>
+<tbody id="studentsTable"></tbody>
+</table>
+</section>
+
+<!-- الترجمة -->
+<section id="translate" class="card hidden">
+<h2>🌐 مترجم فوري</h2>
+
+<textarea id="textToTranslate" placeholder="اكتب النص هنا..."></textarea>
+<button onclick="translateText()">ترجمة</button>
+
+<p id="translatedText" class="glow"></p>
+</section>
+
+</main>
+</div>
+
+<script>
+function showPage(page){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+event.target.classList.add("active");
+}
+
+function checkAnswer(q,ans){
+if(q===1){
+document.getElementById("result1").innerText =
+(ans==="London") ? "✔ إجابة صحيحة" : "✘ خطأ";
+}
+}
+
+function addStudent(){
+let name=document.getElementById("studentName").value;
+if(name.trim()==="") return;
+
+let row=document.createElement("tr");
+row.innerHTML=`<td>${name}</td>`;
+document.getElementById("studentsTable").appendChild(row);
+
+document.getElementById("studentName").value="";
+}
+
+function translateText(){
+let t=document.getElementById("textToTranslate").value;
+if(t.trim()==="") return;
+
+document.getElementById("translatedText").innerText =
+"الترجمة (وهمية للتجربة): " + t.split("").reverse().join("");
+}
+</script>
+
+</body>
+</html>
